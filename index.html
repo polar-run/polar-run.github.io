@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полярный рейс: игра про ночного курьера</title>
+<meta name="description" content="Рада возвращается в портовый город Вельгард и развозит грузы по зимним улицам. Играйте в браузере или скачайте для Linux и Windows.">
+<meta property="og:title" content="Полярный рейс">
+<meta property="og:description" content="Ночной курьер, портовый город и маяк, который не горит.">
+<meta property="og:image" content="https://polar-run.github.io/img/port.jpg">
+<meta name="theme-color" content="#0b1118">
+<link rel="icon" href="play/index.icon.png">
+<style>
+:root{--night:#0b1118;--deep:#121b25;--line:#263443;--ice:#e6edf2;--dim:#a3b3c0;--lamp:#ff8a33;--lamp-ink:#1c0d02}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ice);font:18px/1.6 "Noto Sans","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:#ffb27a}
+img,video{display:block;width:100%;height:auto}
+.in{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.hero{position:relative;min-height:min(94vh,900px);display:flex;align-items:flex-end;background:linear-gradient(#0b111800 38%,#0b1118d9 66%,#0b1118 88%),url(img/port.jpg) 50% 0/auto 78% no-repeat var(--night)}
+.hero .in{width:100%;padding-bottom:clamp(36px,7vh,80px)}
+h1{font-size:clamp(44px,7.4vw,92px);line-height:.95;font-weight:800;margin:0 0 .22em;text-wrap:balance}
+.hero p{font-size:clamp(19px,2.2vw,24px);max-width:40em;margin:0 0 28px;text-shadow:0 1px 14px #0b1118}
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;padding:14px 26px;border-radius:6px;font-weight:700;text-decoration:none;border:1px solid #ffffff59;color:var(--ice);background:#0b1118a6}
+.btn:hover{border-color:var(--ice)}
+.btn.main{background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
+.btn.main:hover{background:#ffa25c;border-color:#ffa25c}
+:focus-visible{outline:3px solid #9fd4ff;outline-offset:3px}
+.hero .note,.note{color:var(--dim);font-size:16px;margin:14px 0 0;text-shadow:none}
+section{padding:clamp(48px,8vw,96px) 0 0}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+.txt{max-width:38em}
+.txt p{margin:0 0 1em}
+video{background:#000;border-radius:6px;aspect-ratio:16/9}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:36px}
+.shots img{border-radius:6px;aspect-ratio:40/17;object-fit:cover}
+.keys{width:100%;border-collapse:collapse}
+.keys th,.keys td{text-align:left;padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}
+.keys th{width:12em;padding-right:20px;font-weight:700}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,72px)}
+.dl{display:grid;gap:14px}
+.dl a{display:flex;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:6px;background:var(--deep);border:1px solid var(--line);color:var(--ice);text-decoration:none;font-weight:700}
+.dl a:hover{border-color:var(--lamp)}
+.dl span{color:var(--dim);font-weight:400;white-space:nowrap}
+footer{margin-top:clamp(56px,9vw,110px);border-top:1px solid var(--line);padding:32px 0 56px;color:var(--dim);font-size:16px}
+footer p{max-width:46em;margin:0 0 .8em}
+@media(min-aspect-ratio:16/10){.hero{background-size:auto,max(100%,calc(78vh*2.36)) auto}}@media(max-width:760px){.two,.shots{grid-template-columns:1fr}.keys th{width:9em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+<h1>Полярный рейс</h1>
+<p>Ночной курьер, портовый город и маяк, который пять лет не горит.</p>
+<div class="go"><a class="btn main" href="play/">Играть в браузере</a><a class="btn" href="#download">Скачать</a></div>
+<p class="note">Браузер загрузит около 102 МБ. Нужны компьютер, клавиатура и мышь.</p>
+</div></header>
+<main>
+<section><div class="in"><video controls preload="none" poster="img/night.jpg" src="trailer.mp4" aria-label="Трейлер игры «Полярный рейс»"></video></div></section>
+<section><div class="in"><div class="txt">
+<h2>Рада вернулась в Вельгард</h2>
+<p>Её «Рысь GT» всё так же стоит на набережной, а Тимур уже нашёл работу. Всего пять рейсов: горячий ужин, хрупкий груз, чужая посылка с хвостом и последняя поездка к маяку.</p>
+<p>Между заданиями город открыт. Можно гулять, сесть за руль любой машины, включить радио и дождаться северного сияния. За аварии и лихую езду приедет патруль.</p>
+</div>
+<div class="shots"><img src="img/rada.jpg" alt="Рада в форме курьера на набережной" loading="lazy" width="1600" height="680"><img src="img/night.jpg" alt="Погоня по ночному городу" loading="lazy" width="1600" height="680"><img src="img/city.jpg" alt="Красная «Рысь GT» ночью под фонарями" loading="lazy" width="1600" height="680"><img src="img/snow.jpg" alt="Поездка в снегопад" loading="lazy" width="1600" height="680"></div>
+</div></section>
+<section id="download"><div class="in two">
+<div><h2>Управление</h2>
+<table class="keys"><tbody>
+<tr><th>WASD, стрелки</th><td>Идти, газ и руль</td></tr>
+<tr><th>Мышь</th><td>Камера</td></tr>
+<tr><th>E</th><td>Сесть в машину или выйти</td></tr>
+<tr><th>Пробел</th><td>Прыжок, в машине ручник</td></tr>
+<tr><th>Shift</th><td>Бег</td></tr>
+<tr><th>C, V</th><td>Сменить вид, посмотреть назад</td></tr>
+<tr><th>H, R</th><td>Сигнал, радио</td></tr>
+<tr><th>Esc</th><td>Меню: графика, время суток, снегопад</td></tr>
+</tbody></table></div>
+<div><h2>Скачать на компьютер</h2>
+<p>В этой версии картинка лучше, чем в браузере: отражения, объёмный туман и больше машин на улицах.</p>
+<div class="dl"><a href="https://github.com/polar-run/polar-run.github.io/releases/latest/download/PolarRun-Windows.zip">Windows <span>126 МБ</span></a><a href="https://github.com/polar-run/polar-run.github.io/releases/latest/download/PolarRun-Linux.zip">Linux <span>119 МБ</span></a></div>
+<p class="note">Установка не нужна: распакуйте архив и запустите PolarRun. Windows может предупредить о неизвестном издателе, потому что игра не подписана.</p></div>
+</div></section>
+</main>
+<footer><div class="in">
+<p>«Полярный рейс» — оригинальная игра. Город, герои, машины и сюжет придуманы для неё. Она не связана с Rockstar Games и серией GTA.</p>
+<p>Игру сделал Claude в Blender и Godot для ролика канала MrRex.</p>
+<p>Музыка: «Neon Laser Horizon» и «Frozen Star», Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), лицензия <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, громкость изменена. Звуки: <a href="https://bigsoundbank.com">BigSoundBank</a>, CC0. Движок: <a href="https://godotengine.org/license">Godot Engine</a>, лицензия MIT.</p>
+</div></footer>
+</body>
+</html>
